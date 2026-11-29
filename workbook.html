@@ -1,0 +1,408 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Receivables Workbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Oswald:wght@500;600;700&display=block" rel="stylesheet">
+<style>@page { size: 297mm 210mm; margin: 0; }
+:root { --ink:#1d252c; --navy:#1d1a55; --gold:#f0b429; --blue:#0043ff; --grey:#4a5560; --soft:#f2f1f0; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body { margin: 0; padding: 0; background: #fff; }
+body { font-family: 'Montserrat', sans-serif; color: var(--ink); font-size: 9.6pt; line-height: 1.45; }
+.page { width: 297mm; height: 210mm; position: relative; overflow: hidden; page-break-after: always; break-after: page; padding: 15mm 16mm 14mm; }
+.page.light { background: #fff; }
+.page.dark { background: var(--ink); color: #e9ecef; }
+.foot { position: absolute; left: 16mm; bottom: 7mm; font-size: 7pt; color: #7a838c; letter-spacing: .02em; }
+.foot.on-dark { color: rgba(255,255,255,.6); }
+
+.kicker { font-size: 8.5pt; letter-spacing: .32em; text-transform: uppercase; color: var(--grey); font-weight: 500; }
+.kicker.gold, .g { color: var(--gold); }
+h2 { font-size: 26pt; line-height: 1.05; color: var(--navy); font-weight: 800; margin: 2.5mm 0 2mm; letter-spacing: -.01em; }
+h2.w { color: #fff; }
+.cond { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+.help { font-size: 10.5pt; color: var(--grey); margin: 0; max-width: 250mm; }
+
+.chip { display: inline-block; font-size: 7pt; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: .8mm 2.6mm; border-radius: 99px; margin-right: 1.5mm; }
+.chip.rec { background: var(--navy); color: #fff; }
+.chip.opt { background: #fff3d6; color: #8a5a00; border: .3mm solid var(--gold); }
+.chip.lbx { background: #e5ecff; color: var(--blue); }
+.chips { margin: 0 0 2.5mm; }
+
+/* step page */
+.step header { border-left: 1.6mm solid var(--gold); padding-left: 5mm; margin-bottom: 5mm; }
+.step .body { display: flex; gap: 7mm; align-items: flex-start; }
+.shot { margin: 0; width: 196mm; flex: none; }
+.shot img { width: 196mm; height: 110.25mm; display: block; border-radius: 2mm; box-shadow: 0 1.5mm 5mm rgba(29,26,85,.22); border: .25mm solid #d9dde3; }
+.shot figcaption { font-size: 7.2pt; color: #7a838c; margin-top: 2mm; letter-spacing: .03em; }
+.shot.missing div { width: 196mm; height: 110.25mm; border: .6mm dashed #b9c0c9; border-radius: 2mm; background: var(--soft);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; color: #7a838c; }
+.shot.missing i { font-family: 'Oswald'; font-style: normal; font-size: 20pt; text-transform: uppercase; color: #9aa3ad; }
+.shot.missing span { font-size: 8pt; margin-top: 2mm; }
+aside { flex: 1; min-width: 0; }
+aside h4 { margin: 0 0 2mm; font-size: 11pt; color: var(--navy); font-weight: 700; }
+aside ol { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+aside li { counter-increment: s; position: relative; padding-left: 7.5mm; margin-bottom: 2.4mm; font-size: 8.6pt; line-height: 1.4; }
+aside li::before { content: counter(s); position: absolute; left: 0; top: .1mm; width: 5mm; height: 5mm; border-radius: 50%;
+  background: var(--blue); color: #fff; font-size: 7pt; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+aside b { color: var(--navy); }
+.tip { background: #fff8e6; border-left: 1mm solid var(--gold); padding: 2.4mm 3mm; font-size: 8pt; margin-top: 3.5mm; line-height: 1.4; }
+.tip b { display: block; font-size: 7pt; letter-spacing: .25em; text-transform: uppercase; color: #8a5a00; margin-bottom: .6mm; }
+.check { margin-top: 4mm; border-top: .3mm solid #d9dde3; padding-top: 3mm; display: grid; gap: 2.2mm; font-size: 8pt; color: var(--grey); }
+.check div { display: flex; align-items: center; gap: 2mm; }
+.box { display: inline-block; width: 4mm; height: 4mm; border: .4mm solid var(--navy); border-radius: .6mm; flex: none; }
+.box.big { width: 6mm; height: 6mm; }
+.line { flex: 1; border-bottom: .3mm solid #b9c0c9; height: 3.5mm; display: inline-block; min-width: 25mm; }
+
+/* chapter opener */
+.opener { color: #fff; padding: 24mm 22mm; }
+.opener.dark { background: var(--ink); }
+.opener.navy { background: var(--navy); }
+.opener.blue { background: var(--blue); }
+.opener.blue .kicker.gold { color: #ffd76a; }
+.opener h1 { font-size: 60pt; line-height: .95; margin: 4mm 0 5mm; font-weight: 700; max-width: 170mm; }
+.opener .rule { width: 60mm; height: 1mm; background: var(--gold); margin-bottom: 6mm; }
+.opener .lead { font-size: 13pt; font-weight: 300; max-width: 150mm; margin: 0 0 8mm; }
+.bignum { position: absolute; right: 14mm; top: -14mm; font-family: 'Oswald'; font-weight: 700; font-size: 250pt; line-height: 1; color: rgba(255,255,255,.07); }
+.steps { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 10mm; max-width: 190mm; }
+.steps li { break-inside: avoid; font-size: 11pt; font-weight: 600; padding: 2mm 0; border-bottom: .3mm solid rgba(255,255,255,.18); display: flex; gap: 4mm; }
+.steps li span { font-family: 'Oswald'; color: var(--gold); min-width: 8mm; }
+.opener.blue .steps li span { color: #ffd76a; }
+
+/* cover */
+.cover { background: var(--ink); color: #fff; padding: 0; display: flex; }
+.cv-left { width: 128mm; padding: 14mm 12mm 10mm 16mm; position: relative; display: flex; flex-direction: column; }
+.the { font-weight: 700; font-size: 20pt; margin-bottom: -5mm; margin-left: 2mm; }
+.mast { font-weight: 800; font-size: 49pt; letter-spacing: -.045em; line-height: 1.05; }
+.mast.sm { font-size: 44pt; }
+.sub { font-size: 11pt; font-weight: 300; letter-spacing: .12em; text-transform: uppercase; color: #cfd5db; margin-top: 1mm; }
+.inissue { margin-top: auto; display: flex; align-items: center; gap: 3mm; }
+.inissue span { color: var(--gold); font-size: 7.5pt; letter-spacing: .3em; font-weight: 600; white-space: nowrap; }
+.inissue::after { content: ''; flex: 1; height: .3mm; background: var(--gold); }
+.kick { font-size: 6.8pt; letter-spacing: .25em; font-weight: 600; text-transform: uppercase; margin-top: 4mm; color: #fff; }
+.headline { color: var(--gold); font-weight: 700; font-size: 14.5pt; line-height: 1.2; margin-top: 1.5mm; }
+.dek { color: #cfd5db; margin: 1.5mm 0 4mm; font-size: 10pt; border-bottom: .3mm solid rgba(255,255,255,.3); padding-bottom: 4mm; }
+.two { display: flex; gap: 8mm; }
+.two > div { flex: 1; }
+.two .kick { color: var(--gold); margin-top: 0; }
+.two b { display: block; font-size: 11.5pt; margin-top: 1.5mm; line-height: 1.2; }
+.two p { margin: 1.5mm 0 0; font-size: 8pt; color: #cfd5db; }
+.cv-foot { display: flex; justify-content: space-between; align-items: center; border-top: .3mm solid #fff; margin-top: 6mm; padding-top: 3mm; }
+.cv-foot img { height: 9mm; }
+.cv-foot span { letter-spacing: .35em; font-weight: 600; font-size: 8pt; }
+.cv-right { flex: 1; position: relative; background: linear-gradient(135deg,#252f38,#1d1a55); overflow: hidden; }
+.cv-right img { position: absolute; left: 2.3mm; top: 14.3mm; width: 218.3mm; }  /* tilt + shadow baked into img/cover_tilt.png (make_cover.py): CSS 3D transforms print at 72 dpi */
+.cv-right::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1.2mm; background: var(--gold); }
+.back { align-items: center; justify-content: center; background: linear-gradient(160deg, var(--ink) 30%, var(--navy)); }
+.bk { text-align: center; max-width: 170mm; }
+.bk h3 { font-size: 17pt; margin: 8mm 0 3mm; }
+.bk p { color: #cfd5db; font-size: 10.5pt; }
+.bk img { height: 11mm; margin-top: 12mm; }
+
+/* welcome */
+.welcome { display: flex; gap: 14mm; padding: 20mm 22mm; }
+.welcome .col { flex: 1; }
+.welcome .col:first-child { border-right: .3mm solid rgba(255,255,255,.18); padding-right: 14mm; }
+.welcome p { font-size: 10pt; color: #d8dde2; }
+.welcome .kicker { color: #c9d0d6; }
+.legend { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 6mm; margin-top: 4mm; }
+.legend p { margin: 1.5mm 0 0; font-size: 8.5pt; }
+.legend .box { border-color: var(--gold); }
+.mini { list-style: none; padding: 0; margin: 3mm 0 0; columns: 2; column-gap: 8mm; }
+.mini li { font-size: 9pt; padding: 1.2mm 0; color: #fff; display: flex; gap: 3mm; break-inside: avoid; }
+.mini li span { color: var(--gold); font-family: 'Oswald'; min-width: 6mm; }
+
+/* glance */
+.glance .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4mm; margin-top: 6mm; }
+.stage { background: var(--soft); border-radius: 2mm; padding: 3mm 3.5mm; border-top: 1.2mm solid var(--navy); }
+.stage:nth-child(3n+2) { border-top-color: var(--blue); }
+.stage:nth-child(3n) { border-top-color: var(--gold); }
+.stage .sn { font-family: 'Oswald'; font-size: 16pt; color: var(--navy); line-height: 1; }
+.stage h5 { margin: .8mm 0 1.6mm; font-size: 8.6pt; color: var(--navy); }
+.stage ul { list-style: none; margin: 0; padding: 0; }
+.stage li { font-size: 7.4pt; padding: .45mm 0; display: flex; gap: 1.6mm; }
+.stage li span { color: var(--blue); font-weight: 700; min-width: 4.5mm; }
+.stage em { color: #8a5a00; font-size: 6.2pt; font-style: normal; text-transform: uppercase; margin-left: auto; }
+
+/* checklist */
+.checklist .meta { display: flex; gap: 8mm; margin: 2mm 0 4mm; font-size: 8.5pt; color: var(--grey); }
+.checklist .meta div { flex: 1; display: flex; gap: 2mm; align-items: flex-end; }
+table { width: 100%; border-collapse: collapse; font-size: 8pt; }
+th { text-align: left; background: var(--navy); color: #fff; font-weight: 600; padding: 1.6mm 2.4mm; font-size: 7.2pt; letter-spacing: .08em; text-transform: uppercase; }
+td { padding: 1.25mm 2.4mm; border-bottom: .25mm solid #e1e4e8; }
+tr:nth-child(even) td { background: #fafafa; }
+td.c { text-align: center; }
+td:first-child { color: var(--blue); font-weight: 700; width: 9mm; }
+td:nth-child(6), td:nth-child(7) { width: 30mm; }
+
+/* glossary + notes */
+.terms { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm 12mm; margin-top: 6mm; }
+.term { border-left: 1mm solid var(--gold); padding-left: 3.5mm; }
+.term b { color: var(--navy); font-size: 10pt; }
+.term p { margin: .8mm 0 0; font-size: 8.6pt; color: var(--grey); }
+.notes .lines div { border-bottom: .3mm solid #cfd5db; height: 8.6mm; }
+
+/* feature: AI Assist */
+.feature { display: flex; gap: 14mm; padding: 18mm 20mm; background: linear-gradient(150deg, var(--ink) 55%, var(--navy)); }
+.feature .fcol { flex: 1; }
+.feature .fcol + .fcol { border-left: .3mm solid rgba(255,255,255,.18); padding-left: 14mm; }
+.fh { font-size: 46pt; line-height: .98; margin: 3mm 0 5mm; color: #fff; font-weight: 700; }
+.lead2 { font-size: 11pt; font-weight: 300; color: #dfe4e8; margin: 0; }
+.lead2 b { color: #fff; font-weight: 600; }
+.feature .kicker { color: #c9d0d6; }
+.feature .kicker.gold { color: var(--gold); }
+.dots { list-style: none; padding: 0; margin: 2.5mm 0 0; }
+.dots li { font-size: 9.2pt; color: #d8dde2; padding: 1.4mm 0 1.4mm 5mm; position: relative; }
+.dots li::before { content: ''; position: absolute; left: 0; top: 3.2mm; width: 2mm; height: 2mm; border-radius: 50%; background: var(--gold); }
+.dots b { color: #fff; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: 3mm; }
+.cards div { background: rgba(255,255,255,.06); border-top: .8mm solid var(--blue); padding: 2.6mm 3mm; font-size: 8.3pt; color: #d8dde2; line-height: 1.38; }
+.cards div:nth-child(2) { border-top-color: var(--gold); }
+.cards div:nth-child(3) { border-top-color: #35c6f4; }
+.cards b { display: block; color: #fff; font-size: 9.4pt; margin-bottom: 1mm; }
+.promise { margin-top: 5mm; background: var(--gold); color: var(--ink); padding: 3.5mm 4mm; font-size: 8.8pt; line-height: 1.42; border-radius: 1mm; }
+.promise b { display: block; font-size: 10.5pt; margin-bottom: .8mm; }
+.feature .small { font-size: 8.3pt; color: #aeb7c0; margin-top: 4mm; }
+.sub-shot { width: 100%; border-radius: 1.5mm; border: .25mm solid #d9dde3; box-shadow: 0 1mm 3mm rgba(29,26,85,.18); margin-bottom: 3mm; display: block; }
+
+/* flow page: annotated flow infographic, full page */
+.flowpg { background: radial-gradient(120% 90% at 85% 0%, #3a2c4f 0%, #1d1c3d 45%, #14152c 100%); padding: 9mm 12mm 13mm; display: flex; align-items: center; justify-content: center; }
+.flowpg img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; border-radius: 1.5mm; }
+</style></head><body><section class="page cover">
+  <div class="cv-left">
+    <div class="the">The</div><div class="mast">Receivables</div>
+    <div class="sub">Workbook &nbsp;·&nbsp; IR Suite 5.0</div>
+    <div class="inissue"><span>IN THIS WORKBOOK</span></div>
+    <div class="kick">INTEGRATED RECEIVABLES</div>
+    <div class="headline">21 screens from capture to ERP posting</div>
+    <p class="dek">Every Integrated Receivables screen, in the order a payment meets it.</p>
+    <div class="two">
+      <div><div class="kick">02 — CAPTURE &amp; REVIEW</div><b>Scan, files, e-mails</b><p>How payments arrive and what stops them.</p></div>
+      <div><div class="kick">03 — EXCEPTIONS</div><b>Perfection to correction</b><p>Six screens for what cannot go straight through.</p></div>
+    </div>
+    <div class="cv-foot"><img src="img/logo_dark.png"><span>NOV 2026</span></div>
+  </div>
+  <div class="cv-right"><img src="img/cover_tilt.png"></div>
+</section><section class="page dark welcome">
+  <div class="col">
+    <div class="kicker">From the <b class="g">Product Desk</b></div>
+    <h2 class="w">Every payment, one path</h2>
+    <p>Integrated Receivables takes a payment from the moment it arrives - a scanned cheque, a bank file, a remittance e-mail -
+    through identification, matching and correction, to the posting in the customer's ERP.</p>
+    <p>Most transactions go straight through. The ones that do not stop at a step and land in <b>My Transactions</b>,
+    the worklist, with the reason they stopped. This workbook follows the same path, one page per screen, each with its
+    annotated flow, so you can train a new operator or look up a screen you rarely use.</p>
+    <p>Pages marked <b class="g">Daily</b> are used every day, <b class="g">Exception</b> pages are where a transaction stops,
+    and <b class="g">Supervisor</b> / <b class="g">Administrator</b> pages need that authority.</p>
+  </div>
+  <div class="col">
+    <div class="kicker">How to use this workbook</div>
+    <div class="legend">
+      <div><span class="chip rec">Daily</span><p>Used every day by operators.</p></div>
+      <div><span class="chip lbx">Exception</span><p>Where a transaction stops for a person.</p></div>
+      <div><span class="chip opt">Supervisor</span><p>Posting, batch control, monitoring.</p></div>
+      <div><span class="chip opt">Administrator</span><p>Set once, used every day.</p></div>
+    </div>
+    <div class="kicker" style="margin-top:9mm">Chapters</div>
+    <ol class="mini"><li><span>★</span>Feature: AI Assist</li><li><span>01</span>Operate</li><li><span>02</span>Capture &amp; Review</li><li><span>03</span>Exceptions</li><li><span>04</span>Post &amp; Control</li><li><span>05</span>Administration</li>
+      <li><span>&nbsp;</span>Daily checklist · Glossary · Notes</li></ol>
+  </div>
+  <div class="foot on-dark">2 | The Receivables Workbook</div></section><section class="page light glance">
+  <div class="kicker">THE PAYMENT PATH</div><h2>21 screens at a glance</h2>
+  <p class="help">Capture, review, exceptions, posting - and the administration behind them.</p>
+  <div class="grid"><div class="stage"><div class="sn">01</div><h5>Operate</h5><ul><li><span>1</span>Dashboard</li><li><span>2</span>My Transactions - the worklist</li><li><span>3</span>Unapplied cash</li><li><span>4</span>Payer Management</li></ul></div><div class="stage"><div class="sn">02</div><h5>Capture &amp; Review</h5><ul><li><span>5</span>Scan Portal</li><li><span>6</span>File Review</li><li><span>7</span>Email Review</li></ul></div><div class="stage"><div class="sn">03</div><h5>Exceptions</h5><ul><li><span>8</span>Data Perfection</li><li><span>9</span>IQUA Review</li><li><span>10</span>Duplicate Review</li><li><span>11</span>Manual Association</li><li><span>12</span>Remittance Correction</li></ul></div><div class="stage"><div class="sn">04</div><h5>Post &amp; Control</h5><ul><li><span>13</span>Post to ERP</li><li><span>14</span>Batch Maintenance</li><li><span>15</span>Status Monitor</li><li><span>16</span>Service Monitor</li></ul></div><div class="stage"><div class="sn">05</div><h5>Administration</h5><ul><li><span>17</span>Remittance Data Profile</li><li><span>18</span>Configuration</li><li><span>19</span>Menu and DB Configuration</li><li><span>20</span>User Management</li><li><span>21</span>Batch Backup</li></ul></div></div><div class="foot">3 | The Receivables Workbook</div></section><section class="page dark feature">
+  <div class="fcol">
+    <div class="kicker gold">FEATURE · AI ASSIST</div>
+    <h1 class="cond fh">Ask what<br><span class="g">to work on.</span></h1>
+    <p class="lead2">The search box in the footer of every IR screen is an operations assistant. Ask in plain language -
+    what to work on first, why cash is unapplied, which batches are stuck - and it answers from your own data.</p>
+    <div class="kicker" style="margin-top:7mm">What it knows</div>
+    <ul class="dots">
+      <li>The <b>worklist</b> - queues, counts, ageing and reasons.</li>
+      <li><b>Unapplied cash</b> per customer and its age.</li>
+      <li>The <b>pipeline</b> - where batches are and where they wait.</li>
+      <li>The screen you are on, and how to get to the right one.</li>
+    </ul>
+  </div>
+  <div class="fcol">
+    <div class="kicker">How it works</div>
+    <div class="cards">
+      <div><b>Read-only</b>It looks things up; it never changes a transaction.</div>
+      <div><b>Your scope</b>Answers use the bank, company and stream you are allowed to see.</div>
+      <div><b>Links</b>Screen names in an answer open that screen.</div>
+      <div><b>Billed</b>Tokens are billed as IR AI Assist on Usage &amp; Billing.</div>
+    </div>
+    <div class="promise"><b>Press Ctrl + K</b> on any IR screen to ask.</div>
+  </div>
+  <div class="foot on-dark">4 | The Receivables Workbook</div></section><section class="page light step">
+  <header><div class="kicker">FEATURE · AI ASSIST</div><h2>Using AI Assist</h2><div class="chips"><span class="chip rec">Every screen</span></div>
+  <p class="help">Ask what to work on, why something is stuck, or where unapplied cash sits - and jump to the screen to fix it.</p></header>
+  <div class="body"><figure class="shot"><img src="img/XIR22_AI_Assist_What_To_Work_On.jpg"><figcaption>Integrated Receivables › footer › Ask AI Assist</figcaption></figure>
+    <aside><img class="sub-shot" src="img/XIR23_AI_Assist_Unapplied_Cash.jpg"><h4>How to</h4><ol><li>Click <b>Ask AI Assist</b> in the footer, or press <b>Ctrl + K</b>.</li><li>Ask, for example: <i>"What should I work on first?"</i> or <i>"Why is cash unapplied for this customer?"</i></li><li>Follow a screen link in the answer to go there.</li></ol><div class="tip"><b>Tip</b>AI Assist uses the Azure OpenAI key set on OnBoarding › Key Vaults.</div></aside></div>
+  <div class="foot">5 | The Receivables Workbook</div></section><section class="page flowpg"><img src="img/flow/IRF_AI_Assist_Flow.jpg"><div class="foot on-dark">6 | The Receivables Workbook</div></section><section class="page opener dark">
+  <div class="bignum">01</div>
+  <div class="kicker gold">CHAPTER 01</div>
+  <h1 class="cond">Operate</h1><div class="rule"></div>
+  <p class="lead">Start the day: what is in flight, what needs a person, and who is paying.</p>
+  <ul class="steps"><li><span>1</span>Dashboard</li><li><span>2</span>My Transactions - the worklist</li><li><span>3</span>Unapplied cash</li><li><span>4</span>Payer Management</li></ul>
+  <div class="foot on-dark">7 | The Receivables Workbook</div></section><section class="page light step">
+  <header><div class="kicker">SCREEN 1 OF 21 · OPERATE</div><h2>Dashboard</h2><div class="chips"><span class="chip rec">Daily</span></div>
+  <p class="help">The first page after sign-in: the scorecard, today&#x27;s straight-through rates and the receivables pipeline with its bottleneck.</p></header>
+  <div class="body"><figure class="shot"><img src="img/IR01_Dashboard.jpg"><figcaption>Integrated Receivables › Dashboard</figcaption></figure>
+    <aside><h4>How to</h4><ol><li>Pick the view - <b>Operate</b>, <b>Monitor</b> or <b>Analyse</b> - and the scope (bank, company, stream).</li><li>Read the <b>scorecard</b>: DSO, average days delinquent, past due, CEI, unapplied cash, touch-free rate.</li><li><b>Today</b> shows match hit rate, payment and remittance rates and items still in flight.</li><li>The <b>pipeline</b> shows every stage from capture to extract with its count; the bottleneck is flagged. Click a stage to open its queue.</li></ol><div class="tip"><b>Tip</b>Transactions parked outside the flow show as a chip in the pipeline header - click it to release them in Batch Maintenance.</div></aside></div>
+  <div class="foot">8 | The Receivables Workbook</div></section><section class="page flowpg"><img src="img/flow/IRF01_Dashboard_Flow.jpg"><div class="foot on-dark">9 | The Receivables Workbook</div></section><section class="page light step">
+  <header><div class="kicker">SCREEN 2 OF 21 · OPERATE</div><h2>My Transactions - the worklist</h2><div class="chips"><span class="chip rec">Daily</span></div>
+  <p class="help">Every transaction that needs a person, in three queues: Review (files and e-mails), Active (stopped at a step) and Unapplied cash.</p></header>
+  <div class="body"><figure class="shot"><img src="img/IR02b_Worklist_Active.jpg"><figcaption>Integrated Receivables › Receivables Management › My Transactions</figcaption></figure>
+    <aside><img class="sub-shot" src="img/IR02a_Worklist_Review.jpg"><h4>How to</h4><ol><li>Open <b>My Transactions</b>; set the scope (process date, bank, company, stream).</li><li>Pick a queue: <b>Review</b>, <b>Active</b> or <b>Unapplied</b>.</li><li>Each row shows where the transaction stopped (<b>Stuck at</b>), why (<b>Reason</b>) and how long it has waited.</li><li>Click the reference to open it - the screen for that step opens with the item locked to you.</li></ol><div class="tip"><b>Tip</b>Right-click a lock or hold icon to release it (supervisor authority). Views and column layouts can be saved per user.</div></aside></div>
+  <div class="foot">10 | The Receivables Workbook</div></section><section class="page flowpg"><img src="img/flow/IRF02_Worklist_Flow.jpg"><div class="foot on-dark">11 | The Receivables Workbook</div></section><section class="page light step">
+  <header><div class="kicker">SCREEN 3 OF 21 · OPERATE</div><h2>Unapplied cash</h2><div class="chips"><span class="chip rec">Daily</span></div>
+  <p class="help">Payments and remittances not yet fully applied, per customer, with ageing.</p></header>
+  <div class="body"><figure class="shot"><img src="img/IR02c_Worklist_Unapplied.jpg"><figcaption>Integrated Receivables › My Transactions › Unapplied</figcaption></figure>
+    <aside><h4>How to</h4><ol><li>Open the <b>Unapplied</b> queue.</li><li>Use the ageing chips and filters to find the oldest items.</li><li>Use <b>Manual association</b> on a row to pair a remittance with its payment.</li><li>Open the row to apply it by hand.</li></ol></aside></div>
+  <div class="foot">12 | The Receivables Workbook</div></section><section class="page light step">
+  <header><div class="kicker">SCREEN 4 OF 21 · OPERATE</div><h2>Payer Management</h2><div class="chips"><span class="chip rec">Daily</span></div>
+  <p class="help">Every payer the system can identify: contact, e-mail, address, stream, MICR accounts and e-mail senders.</p></header>
+  <div class="body"><figure class="shot"><img src="img/IR03_Payer_Management.jpg"><figcaption>Integrated Receivables › Receivables Management › Payer Management</figcaption></figure>
+    <aside><h4>How to</h4><ol><li>The chips count <b>active</b>, <b>inactive</b>, <b>expiring</b> and <b>non-credit</b> payers.</li><li>Search, then click a row to edit the payer.</li><li><b>Add payer</b> creates one with its MICR accounts and e-mail senders.</li></ol><div class="tip"><b>Tip</b>Adding a MICR account or e-mail sender here means the next payment from it is identified automatically.</div></aside></div>
+  <div class="foot">13 | The Receivables Workbook</div></section><section class="page flowpg"><img src="img/flow/IRF03_Payer_Management_Flow.jpg"><div class="foot on-dark">14 | The Receivables Workbook</div></section><section class="page opener blue">
+  <div class="bignum">02</div>
+  <div class="kicker gold">CHAPTER 02</div>
+  <h1 class="cond">Capture &amp; Review</h1><div class="rule"></div>
+  <p class="lead">How payments and remittances arrive - scanned, as files and as e-mails - and what happens when they cannot be read.</p>
+  <ul class="steps"><li><span>5</span>Scan Portal</li><li><span>6</span>File Review</li><li><span>7</span>Email Review</li></ul>
+  <div class="foot on-dark">15 | The Receivables Workbook</div></section><section class="page light step">
+  <header><div class="kicker">SCREEN 5 OF 21 · CAPTURE & REVIEW</div><h2>Scan Portal</h2><div class="chips"><span class="chip rec">Daily</span></div>
+  <p class="help">Capture cheques and remittances from a desktop scanner.</p></header>
+  <div class="body"><figure class="shot"><img src="img/IR04_Scan_Portal.jpg"><figcaption>Integrated Receivables › Receivables Management › Scan Portal</figcaption></figure>
+    <aside><h4>How to</h4><ol><li>Pick the <b>scanner</b>, transaction type, stream, bank and currency.</li><li>Press <b>Scan Now</b>.</li><li>Every scanned batch is listed with its pages, transaction count and status as it moves on.</li></ol></aside></div>
+  <div class="foot">16 | The Receivables Workbook</div></section><section class="page flowpg"><img src="img/flow/IRF04_Scan_Portal_Flow.jpg"><div class="foot on-dark">17 | The Receivables Workbook</div></section><section class="page light step">
+  <header><div class="kicker">SCREEN 6 OF 21 · CAPTURE & REVIEW</div><h2>File Review</h2><div class="chips"><span class="chip lbx">Exception</span></div>
+  <p class="help">Payment files that failed a check wait here. Open the file, correct the record and reprocess - or reject it.</p></header>
+  <div class="body"><figure class="shot"><img src="img/IR31_File_Review.jpg"><figcaption>Integrated Receivables › My Transactions › Review › File</figcaption></figure>
+    <aside><img class="sub-shot" src="img/IR31a_File_Queue.jpg"><h4>How to</h4><ol><li>Open <b>Review</b> and pick <b>File</b>; the <b>Reason</b> column says why each file stopped.</li><li>Click the file name - it opens over the queue, locked to you.</li><li>Correct the failing record in <b>Content</b>; the reason under the editor says what and where.</li><li>Enter a <b>Comment</b>, then <b>Reprocess</b> or <b>Reject</b>. <b>Cancel</b> releases the lock.</li></ol><div class="tip"><b>Tip</b>When the source file is no longer on disk the file opens as a reject-only popup.</div></aside></div>
+  <div class="foot">18 | The Receivables Workbook</div></section><section class="page flowpg"><img src="img/flow/IRF16_File_Review_Flow.jpg"><div class="foot on-dark">19 | The Receivables Workbook</div></section><section class="page light step">
+  <header><div class="kicker">SCREEN 7 OF 21 · CAPTURE & REVIEW</div><h2>Email Review</h2><div class="chips"><span class="chip lbx">Exception</span></div>
+  <p class="help">Remittance e-mails the system could not process on its own: no customer, amount missing, or more than one customer.</p></header>
+  <div class="body"><figure class="shot"><img src="img/IR36_Email_Review.jpg"><figcaption>Integrated Receivables › My Transactions › Review › Email</figcaption></figure>
+    <aside><img class="sub-shot" src="img/IR36a_Email_Queue.jpg"><h4>How to</h4><ol><li>Open <b>Review</b> and pick <b>Email</b>.</li><li>Open the e-mail: header, body and every attachment, page by page.</li><li>Fill in the <b>payer</b> and <b>amount</b>; check the payer record or add a rule.</li><li><b>Post</b>, <b>hold</b> or <b>reject</b> - the reason is recorded on the e-mail.</li></ol><div class="tip"><b>Tip</b>A rule added here lets the next e-mail from the same sender go straight through.</div></aside></div>
+  <div class="foot">20 | The Receivables Workbook</div></section><section class="page flowpg"><img src="img/flow/IRF17_Email_Review_Flow.jpg"><div class="foot on-dark">21 | The Receivables Workbook</div></section><section class="page opener navy">
+  <div class="bignum">03</div>
+  <div class="kicker gold">CHAPTER 03</div>
+  <h1 class="cond">Exceptions</h1><div class="rule"></div>
+  <p class="lead">The screens a transaction stops at when it cannot go straight through, in the order it meets them.</p>
+  <ul class="steps"><li><span>8</span>Data Perfection</li><li><span>9</span>IQUA Review</li><li><span>10</span>Duplicate Review</li><li><span>11</span>Manual Association</li><li><span>12</span>Remittance Correction</li></ul>
+  <div class="foot on-dark">22 | The Receivables Workbook</div></section><section class="page light step">
+  <header><div class="kicker">SCREEN 8 OF 21 · EXCEPTIONS</div><h2>Data Perfection</h2><div class="chips"><span class="chip lbx">Exception</span></div>
+  <p class="help">Fix what the reader got wrong and identify the payer.</p></header>
+  <div class="body"><figure class="shot"><img src="img/IR30_Data_Perfection.jpg"><figcaption>Integrated Receivables › My Transactions › Active › Data Perfection</figcaption></figure>
+    <aside><h4>How to</h4><ol><li>The header shows batch, unique number, item source and customer.</li><li>Check the <b>image</b> - zoom, rotate, page through.</li><li><b>Scan line correction</b>: routing, account and cheque number.</li><li>Search by MICR, customer or open AR to identify the payer, then <b>Accept</b>.</li></ol></aside></div>
+  <div class="foot">23 | The Receivables Workbook</div></section><section class="page flowpg"><img src="img/flow/IRF14_Data_Perfection_Flow.jpg"><div class="foot on-dark">24 | The Receivables Workbook</div></section><section class="page light step">
+  <header><div class="kicker">SCREEN 9 OF 21 · EXCEPTIONS</div><h2>IQUA Review</h2><div class="chips"><span class="chip lbx">Exception</span></div>
+  <p class="help">Image quality and usability: items whose image failed the checks stop here.</p></header>
+  <div class="body"><figure class="shot"><img src="img/IR34_IQUA_Review.jpg"><figcaption>Integrated Receivables › My Transactions › Active › IQUA Review</figcaption></figure>
+    <aside><h4>How to</h4><ol><li>Open the item from the <b>Active</b> queue (stuck at IQUA Review).</li><li>The <b>cheque image</b> is shown with zoom, rotate and paging; <b>Image quality</b> shows the failed checks ticked - here skew, too light or dark and streaks.</li><li><b>Image usability</b> covers date, signature, payee, amounts and MICR.</li><li><b>Accept</b> if the image is still usable, or <b>Reject</b> for a rescan.</li></ol></aside></div>
+  <div class="foot">25 | The Receivables Workbook</div></section><section class="page flowpg"><img src="img/flow/IRF18_IQUA_Review_Flow.jpg"><div class="foot on-dark">26 | The Receivables Workbook</div></section><section class="page light step">
+  <header><div class="kicker">SCREEN 10 OF 21 · EXCEPTIONS</div><h2>Duplicate Review</h2><div class="chips"><span class="chip lbx">Exception</span></div>
+  <p class="help">Duplicate detect checks every payment against earlier ones and holds a possible duplicate before it posts.</p></header>
+  <div class="body"><figure class="shot"><img src="img/IR33_Duplicate_Review.jpg"><figcaption>Integrated Receivables › My Transactions › Active › Duplicate review</figcaption></figure>
+    <aside><h4>How to</h4><ol><li>Open the item from the <b>Active</b> queue (stuck at Duplicate review).</li><li><b>This transaction</b> - the new cheque - is on top.</li><li><b>Matched original</b> below: same cheque number, MICR line and amount, from an earlier batch.</li><li><b>Accept</b> a genuine second payment; <b>Reject</b> stops the duplicate.</li></ol><div class="tip"><b>Tip</b>Reject needs the authority level set in the CoReject option.</div></aside></div>
+  <div class="foot">27 | The Receivables Workbook</div></section><section class="page flowpg"><img src="img/flow/IRF19_Duplicate_Review_Flow.jpg"><div class="foot on-dark">28 | The Receivables Workbook</div></section><section class="page light step">
+  <header><div class="kicker">SCREEN 11 OF 21 · EXCEPTIONS</div><h2>Manual Association</h2><div class="chips"><span class="chip lbx">Exception</span></div>
+  <p class="help">Pair a remittance that arrived without its payment with the payment that pays it.</p></header>
+  <div class="body"><figure class="shot"><img src="img/IR35_Manual_Association.jpg"><figcaption>Integrated Receivables › My Transactions › Unapplied › Manual association</figcaption></figure>
+    <aside><h4>How to</h4><ol><li>Use <b>Manual association</b> on an Unapplied row.</li><li>Tick the remittance in <b>Remit details</b>; its image shows alongside.</li><li><b>Payment details</b> lists the unapplied payments of the same customer - pick the one that pays it.</li><li>Check the totals - <b>Difference 0.00</b> - then <b>Associate</b>.</li></ol><div class="tip"><b>Tip</b><b>Continue Without Association</b> moves the remittance on without a payment.</div></aside></div>
+  <div class="foot">29 | The Receivables Workbook</div></section><section class="page flowpg"><img src="img/flow/IRF20_Manual_Association_Flow.jpg"><div class="foot on-dark">30 | The Receivables Workbook</div></section><section class="page light step">
+  <header><div class="kicker">SCREEN 12 OF 21 · EXCEPTIONS</div><h2>Remittance Correction</h2><div class="chips"><span class="chip lbx">Exception</span></div>
+  <p class="help">Correct remittance lines against the image - click a line and see it on the document.</p></header>
+  <div class="body"><figure class="shot"><img src="img/IR32_Remittance_Correction.jpg"><figcaption>Integrated Receivables › My Transactions › Active › Remittance Correction</figcaption></figure>
+    <aside><h4>How to</h4><ol><li>The remittance image shows the line being worked highlighted.</li><li>Each invoice line shows remit amount, invoice amount, difference and match status.</li><li>Fix invoice numbers and amounts until payment and remittance balance - or take up the difference with an <b>adjustment code</b>.</li><li><b>Validate</b> and <b>Accept</b>.</li></ol></aside></div>
+  <div class="foot">31 | The Receivables Workbook</div></section><section class="page flowpg"><img src="img/flow/IRF15_Remittance_Correction_Flow.jpg"><div class="foot on-dark">32 | The Receivables Workbook</div></section><section class="page light step">
+  <header><div class="kicker">SCREEN 12 · REMITTANCE CORRECTION TOOLS</div><h2>The line menu</h2><div class="chips"><span class="chip lbx">Exception</span></div>
+  <p class="help">Right-click any invoice line for the line functions - every one also has a keyboard shortcut.</p></header>
+  <div class="body"><figure class="shot"><img src="img/IR32c_RC_Menu_Insert.jpg"><figcaption>Integrated Receivables › My Transactions › Active › Remittance Correction › right-click a line</figcaption></figure>
+    <aside><h4>How to</h4><ol><li><b>Insert</b> a line at the end (Ctrl+I), above (Ctrl+U) or below (Ctrl+D), or paste lines from the clipboard (Ctrl+Insert) - e.g. from a spreadsheet.</li><li><b>Delete</b> a line (Ctrl+Delete) or all lines (Ctrl+Shift+Delete). <b>Edit</b>: select all (Ctrl+A), <b>Move</b> lines to another transaction (Ctrl+M), edit (Ctrl+E).</li><li><b>Find Unmatched</b> (Alt+F) jumps to the next line that is not matched; <b>Add Customer as Secondary</b> (Ctrl+S) links the invoice's customer to the payer.</li><li><b>Unassociate</b> (Ctrl+Shift+U) splits a remittance from its payment; <b>Toggle Image</b> (Ctrl+F8) shows or hides the image.</li><li><b>Recognize Table</b> (Ctrl+X) reads the table on the image into lines; <b>Recognize All Tables</b> (Ctrl+Shift+X) does every page.</li></ol><div class="tip"><b>Tip</b>Image tools on the left: zoom (Alt+Up / Down), rotate (Alt+Left / Right), flip (Ctrl+F), save (Ctrl+S); Page Up / Down moves between pages.</div></aside></div>
+  <div class="foot">33 | The Receivables Workbook</div></section><section class="page light step">
+  <header><div class="kicker">SCREEN 12 · REMITTANCE CORRECTION TOOLS</div><h2>AR Lookup</h2><div class="chips"><span class="chip lbx">Exception</span></div>
+  <p class="help">Search the customer&#x27;s open receivables and apply invoices to the selected line - without leaving the screen.</p></header>
+  <div class="body"><figure class="shot"><img src="img/IR32e_RC_AR_Lookup.jpg"><figcaption>Integrated Receivables › My Transactions › Active › Remittance Correction › AR Lookup (Alt+L)</figcaption></figure>
+    <aside><h4>How to</h4><ol><li>Right-click a line › <b>AR Lookup</b>, or press <b>Alt+L</b>. The payer and the <b>remit amount to apply</b> are filled in.</li><li>Search by <b>invoice number</b>, <b>remit amount</b>, <b>WB#</b> or customer; or use a quick search: no amount, exact amount, closed, invoice only, WB only, customer only, <b>predict</b>, different customer.</li><li>Filter the loaded results; tick the invoices that the line pays.</li><li>Check <b>target, selected, applied</b> and the <b>variance</b> (short / over), then <b>Apply</b>.</li></ol><div class="tip"><b>Tip</b>History shows the searches already run on this transaction.</div></aside></div>
+  <div class="foot">34 | The Receivables Workbook</div></section><section class="page light step">
+  <header><div class="kicker">SCREEN 12 · REMITTANCE CORRECTION TOOLS</div><h2>Balancing with adjustment codes</h2><div class="chips"><span class="chip lbx">Exception</span></div>
+  <p class="help">When payment and remittance differ, an adjustment code on a line takes up the difference - with a reason, a status and a posting.</p></header>
+  <div class="body"><figure class="shot"><img src="img/IR32k_RC_Deductions.jpg"><figcaption>Integrated Receivables › My Transactions › Active › Remittance Correction › FCIND column</figcaption></figure>
+    <aside><img class="sub-shot" src="img/IR32i_RC_SP_Balanced.jpg"><h4>How to</h4><ol><li><b>Short or over pay</b>: enter the difference on a spare line (e.g. <b>-125.00</b>), then type the code in <b>FCIND</b> - <b>SP</b> sets FORCE BALANCE, fills in the system invoice number (777777777) and the note.</li><li><b>Deductions</b>: split the difference into lines with take-back codes such as <b>DISC</b> (discount) or <b>FRT</b> (freight); each line keeps its own reason.</li><li>A negative <b>Amt to Adj</b> on an invoice line opens FCIND at once - no adjustment without a code.</li><li>A code must match the sign of the amount, and can require a field - FRT asks for the freight bill number in <b>Notes</b>.</li></ol><div class="tip"><b>Tip</b>Codes are set up per work type (code, sign, status, system invoice number, note, required field). The difference must reach 0.00 before Accept.</div></aside></div>
+  <div class="foot">35 | The Receivables Workbook</div></section><section class="page light step">
+  <header><div class="kicker">SCREEN 12 · REMITTANCE CORRECTION TOOLS</div><h2>Actions, balancing and audit history</h2><div class="chips"><span class="chip lbx">Exception</span></div>
+  <p class="help">The toolbar under the grid acts on the whole transaction; the totals tell you when it can go on.</p></header>
+  <div class="body"><figure class="shot"><img src="img/IR32f_RC_Audit_History.jpg"><figcaption>Integrated Receivables › My Transactions › Active › Remittance Correction › toolbar</figcaption></figure>
+    <aside><img class="sub-shot" src="img/IR32_Remittance_Correction.jpg"><h4>How to</h4><ol><li><b>Send Email</b> (Alt+S) or <b>SMS</b> (Alt+W) to the customer; <b>Attachments</b> (Alt+U), <b>Notes</b> (Alt+N) and <b>Alerts</b> (Alt+T) stay with the transaction.</li><li><b>Hold</b> (Alt+H), <b>Change Priority</b> (Alt+P), <b>Reject</b> (Alt+R) or <b>Escalate</b> (Alt+E) the item; <b>View Customer</b> (Alt+C) opens the payer.</li><li><b>Header Amount Editor</b> (Alt+M) corrects the payment / remittance header amounts; <b>Audit History</b> lists every event, oldest first.</li><li>Payment amount, remit amount and <b>difference</b> are always shown: <b>Save</b> keeps your work, <b>Validate</b> (Ctrl+F10) checks the lines, <b>Accept</b> (F10) sends it on, <b>Cancel</b> (Ctrl+C) releases it.</li></ol><div class="tip"><b>Tip</b>Accept is only possible when the difference is zero and every line validates.</div></aside></div>
+  <div class="foot">36 | The Receivables Workbook</div></section><section class="page flowpg"><img src="img/flow/IRF21_Remittance_Correction_Tools_Flow.jpg"><div class="foot on-dark">37 | The Receivables Workbook</div></section><section class="page opener dark">
+  <div class="bignum">04</div>
+  <div class="kicker gold">CHAPTER 04</div>
+  <h1 class="cond">Post &amp; Control</h1><div class="rule"></div>
+  <p class="lead">Send cash to the ERP, move batches, and watch the services that do the work.</p>
+  <ul class="steps"><li><span>13</span>Post to ERP</li><li><span>14</span>Batch Maintenance</li><li><span>15</span>Status Monitor</li><li><span>16</span>Service Monitor</li></ul>
+  <div class="foot on-dark">38 | The Receivables Workbook</div></section><section class="page light step">
+  <header><div class="kicker">SCREEN 13 OF 21 · POST & CONTROL</div><h2>Post to ERP</h2><div class="chips"><span class="chip opt">Supervisor</span></div>
+  <p class="help">Send cash postings to the customer&#x27;s ERP and see what was posted, what failed and why.</p></header>
+  <div class="body"><figure class="shot"><img src="img/IR06_Post_to_ERP.jpg"><figcaption>Integrated Receivables › Receivables Management › Post to ERP</figcaption></figure>
+    <aside><h4>How to</h4><ol><li>The totals show batches, not sent, posted, failed and the amount still to send.</li><li>Pick the <b>connector</b> and posting type (set up in OnBoarding).</li><li>A failed posting shows the message returned by the ERP.</li><li>Select batches and post or re-post them.</li></ol></aside></div>
+  <div class="foot">39 | The Receivables Workbook</div></section><section class="page flowpg"><img src="img/flow/IRF05_Post_to_ERP_Flow.jpg"><div class="foot on-dark">40 | The Receivables Workbook</div></section><section class="page light step">
+  <header><div class="kicker">SCREEN 14 OF 21 · POST & CONTROL</div><h2>Batch Maintenance</h2><div class="chips"><span class="chip opt">Supervisor</span></div>
+  <p class="help">Change, release, reject or view batches from one screen. Every change is audited.</p></header>
+  <div class="body"><figure class="shot"><img src="img/IR09_Batch_Maintenance.jpg"><figcaption>Integrated Receivables › Admin › Batch Maintenance</figcaption></figure>
+    <aside><h4>How to</h4><ol><li>Pick <b>Change</b>, <b>Release</b>, <b>Reject</b> or <b>View</b>.</li><li>The counts show batches in the list, held, at extract and selected.</li><li>Each batch shows its current and previous step; move it to another step.</li><li>The move queues the batch for the stager of that step.</li></ol><div class="tip"><b>Tip</b>The worklist date scope is saved per user; keep it within 62 days.</div></aside></div>
+  <div class="foot">41 | The Receivables Workbook</div></section><section class="page flowpg"><img src="img/flow/IRF06_Batch_Maintenance_Flow.jpg"><div class="foot on-dark">42 | The Receivables Workbook</div></section><section class="page light step">
+  <header><div class="kicker">SCREEN 15 OF 21 · POST & CONTROL</div><h2>Status Monitor</h2><div class="chips"><span class="chip opt">Supervisor</span></div>
+  <p class="help">Where every batch is in the process flow, and the open invoices behind it.</p></header>
+  <div class="body"><figure class="shot"><img src="img/XIR11_Status_Monitor_Open_Invoices.jpg"><figcaption>Integrated Receivables › Monitors › Status Monitor</figcaption></figure>
+    <aside><h4>How to</h4><ol><li>Pick the scope and date.</li><li>Follow the batch through the process flow.</li><li>Drill into the batch list and open invoices.</li></ol></aside></div>
+  <div class="foot">43 | The Receivables Workbook</div></section><section class="page flowpg"><img src="img/flow/IRF07_Status_Monitor_Flow.jpg"><div class="foot on-dark">44 | The Receivables Workbook</div></section><section class="page light step">
+  <header><div class="kicker">SCREEN 16 OF 21 · POST & CONTROL</div><h2>Service Monitor</h2><div class="chips"><span class="chip opt">Administrator</span></div>
+  <p class="help">The stagers and services that do the work: running, stopped, last activity.</p></header>
+  <div class="body"><figure class="shot"><img src="img/XIR12_Service_Monitor.jpg"><figcaption>Integrated Receivables › Monitors › Service Monitor</figcaption></figure>
+    <aside><img class="sub-shot" src="img/XIR13_Stager_Service_Controller.jpg"><h4>How to</h4><ol><li>Check every stager is <b>running</b>.</li><li>Use <b>Stager Service Controller</b> to start or stop a stager.</li><li>Look at the last activity when a queue stops moving.</li></ol></aside></div>
+  <div class="foot">45 | The Receivables Workbook</div></section><section class="page flowpg"><img src="img/flow/IRF08_Service_Monitoring_Flow.jpg"><div class="foot on-dark">46 | The Receivables Workbook</div></section><section class="page opener blue">
+  <div class="bignum">05</div>
+  <div class="kicker gold">CHAPTER 05</div>
+  <h1 class="cond">Administration</h1><div class="rule"></div>
+  <p class="lead">Profiles, options, menus, users and backups - set once, used every day.</p>
+  <ul class="steps"><li><span>17</span>Remittance Data Profile</li><li><span>18</span>Configuration</li><li><span>19</span>Menu and DB Configuration</li><li><span>20</span>User Management</li><li><span>21</span>Batch Backup</li></ul>
+  <div class="foot on-dark">47 | The Receivables Workbook</div></section><section class="page light step">
+  <header><div class="kicker">SCREEN 17 OF 21 · ADMINISTRATION</div><h2>Remittance Data Profile</h2><div class="chips"><span class="chip opt">Administrator</span></div>
+  <p class="help">What each bank, company, site and stream captures: fields, entry layout, extraction, e-mail templates.</p></header>
+  <div class="body"><figure class="shot"><img src="img/IR10_Remittance_Data_Profile.jpg"><figcaption>Integrated Receivables › Admin › Remittance Data Profile</figcaption></figure>
+    <aside><h4>How to</h4><ol><li>Set the scope: <b>Bank, Company, Site, Stream</b> (all = global profile).</li><li>Use the tabs: Fields, Entry Layout, Document Extraction, Email, Preview, Validate.</li><li>Each field maps a label to its alias and database column.</li><li><b>Save fields</b>.</li></ol><div class="tip"><b>Tip</b>Global fields are what every scope falls back to.</div></aside></div>
+  <div class="foot">48 | The Receivables Workbook</div></section><section class="page flowpg"><img src="img/flow/IRF09_Remittance_Data_Profile_Flow.jpg"><div class="foot on-dark">49 | The Receivables Workbook</div></section><section class="page light step">
+  <header><div class="kicker">SCREEN 18 OF 21 · ADMINISTRATION</div><h2>Configuration</h2><div class="chips"><span class="chip opt">Administrator</span></div>
+  <p class="help">IR options per bank, company and stream.</p></header>
+  <div class="body"><figure class="shot"><img src="img/IR11_Configuration.jpg"><figcaption>Integrated Receivables › Admin › Configuration</figcaption></figure>
+    <aside><img class="sub-shot" src="img/XIR16_Configuration_Options.jpg"><h4>How to</h4><ol><li>Pick the scope.</li><li>Find the option by name or key.</li><li>Edit the value and save; the change is audited.</li></ol></aside></div>
+  <div class="foot">50 | The Receivables Workbook</div></section><section class="page flowpg"><img src="img/flow/IRF10_Configuration_Flow.jpg"><div class="foot on-dark">51 | The Receivables Workbook</div></section><section class="page light step">
+  <header><div class="kicker">SCREEN 19 OF 21 · ADMINISTRATION</div><h2>Menu and DB Configuration</h2><div class="chips"><span class="chip opt">Administrator</span></div>
+  <p class="help">Which menus each module shows, and which database each function uses.</p></header>
+  <div class="body"><figure class="shot"><img src="img/XIR17_Menu_Configuration.jpg"><figcaption>Integrated Receivables › Admin › Menu Configuration · DB Configuration</figcaption></figure>
+    <aside><img class="sub-shot" src="img/XIR18_DB_Configuration.jpg"><h4>How to</h4><ol><li><b>Menu Configuration</b>: order and visibility of menu items.</li><li><b>DB Configuration</b>: database connections per function.</li></ol></aside></div>
+  <div class="foot">52 | The Receivables Workbook</div></section><section class="page flowpg"><img src="img/flow/IRF11_Menu_and_DB_Configuration_Flow.jpg"><div class="foot on-dark">53 | The Receivables Workbook</div></section><section class="page light step">
+  <header><div class="kicker">SCREEN 20 OF 21 · ADMINISTRATION</div><h2>User Management</h2><div class="chips"><span class="chip opt">Administrator</span></div>
+  <p class="help">Users, their authority group, lock state and the modules they can use.</p></header>
+  <div class="body"><figure class="shot"><img src="img/IR12_User_Management.jpg"><figcaption>Integrated Receivables › Admin › User Management</figcaption></figure>
+    <aside><h4>How to</h4><ol><li>Find users by environment, authority group, bank or customer.</li><li>Open a user to change authority, unlock or reset.</li><li>Authority groups decide which screens and actions a user has.</li></ol></aside></div>
+  <div class="foot">54 | The Receivables Workbook</div></section><section class="page flowpg"><img src="img/flow/IRF12_User_Management_Flow.jpg"><div class="foot on-dark">55 | The Receivables Workbook</div></section><section class="page light step">
+  <header><div class="kicker">SCREEN 21 OF 21 · ADMINISTRATION</div><h2>Batch Backup</h2><div class="chips"><span class="chip opt">Administrator</span></div>
+  <p class="help">Back up and restore batch data.</p></header>
+  <div class="body"><figure class="shot"><img src="img/XIR21_Batch_Backup.jpg"><figcaption>Integrated Receivables › Admin › Batch Backup</figcaption></figure>
+    <aside><h4>How to</h4><ol><li>Pick the batches or date range.</li><li>Run the backup; restore from the list when needed.</li></ol></aside></div>
+  <div class="foot">56 | The Receivables Workbook</div></section><section class="page flowpg"><img src="img/flow/IRF13_Batch_Backup_Flow.jpg"><div class="foot on-dark">57 | The Receivables Workbook</div></section><section class="page light step">
+  <header><div class="kicker">EVERY SCREEN</div><h2>Export any grid</h2><div class="chips"><span class="chip rec">Every grid</span></div>
+  <p class="help">Every modern IR grid exports to Excel, CSV, Word, PDF or the clipboard.</p></header>
+  <div class="body"><figure class="shot"><img src="img/XIR24_Export_Excel_CSV_Word_PDF.jpg"><figcaption>Integrated Receivables › any grid › Export</figcaption></figure>
+    <aside><h4>How to</h4><ol><li>Press <b>Export</b> above the grid.</li><li>Pick Excel, CSV, Word, PDF or Copy.</li><li>The export uses the filters and columns you see.</li></ol></aside></div>
+  <div class="foot">58 | The Receivables Workbook</div></section><section class="page light checklist">
+  <div class="kicker">WORKBOOK · DAILY CHECKLIST</div><h2>Operator day</h2>
+  <div class="meta"><div>Date <span class="line"></span></div><div>Stream <span class="line"></span></div><div>Operator <span class="line"></span></div></div>
+  <table><thead><tr><th>#</th><th>When</th><th>Check</th><th>Done</th><th>Time</th><th>Initials</th></tr></thead>
+  <tbody><tr><td>1</td><td>Start of day</td><td><b>Dashboard: scorecard, today, pipeline bottleneck</b></td><td class="c"><span class="box"></span></td><td></td><td></td></tr><tr><td>2</td><td>Start of day</td><td><b>Service Monitor: every stager running</b></td><td class="c"><span class="box"></span></td><td></td><td></td></tr><tr><td>3</td><td>Review</td><td><b>File Review queue empty or worked</b></td><td class="c"><span class="box"></span></td><td></td><td></td></tr><tr><td>4</td><td>Review</td><td><b>Email Review queue empty or worked</b></td><td class="c"><span class="box"></span></td><td></td><td></td></tr><tr><td>5</td><td>Active</td><td><b>Data Perfection items identified</b></td><td class="c"><span class="box"></span></td><td></td><td></td></tr><tr><td>6</td><td>Active</td><td><b>IQUA Review items accepted or rejected</b></td><td class="c"><span class="box"></span></td><td></td><td></td></tr><tr><td>7</td><td>Active</td><td><b>Duplicate Review items decided</b></td><td class="c"><span class="box"></span></td><td></td><td></td></tr><tr><td>8</td><td>Active</td><td><b>Remittance Correction items balanced</b></td><td class="c"><span class="box"></span></td><td></td><td></td></tr><tr><td>9</td><td>Unapplied</td><td><b>Manual Association - remittances paired</b></td><td class="c"><span class="box"></span></td><td></td><td></td></tr><tr><td>10</td><td>Unapplied</td><td><b>Unapplied cash older than 2 days followed up</b></td><td class="c"><span class="box"></span></td><td></td><td></td></tr><tr><td>11</td><td>End of day</td><td><b>Post to ERP: nothing failed, nothing left unsent</b></td><td class="c"><span class="box"></span></td><td></td><td></td></tr><tr><td>12</td><td>End of day</td><td><b>Batch Maintenance: no batch parked outside the flow</b></td><td class="c"><span class="box"></span></td><td></td><td></td></tr></tbody></table><div class="foot">59 | The Receivables Workbook</div></section><section class="page light glossary"><div class="kicker">WORKBOOK · REFERENCE</div><h2>Glossary</h2>
+  <div class="terms"><div class="term"><b>Batch</b><p>A group of transactions from one capture. Its batch value is the step it is at.</p></div><div class="term"><b>Transaction</b><p>A payment, a remittance, or both, for one payer.</p></div><div class="term"><b>Worklist queues</b><p>Review (files and e-mails), Active (stopped at a step), Unapplied (cash not yet applied).</p></div><div class="term"><b>Data Perfection</b><p>Scan line correction and payer identification.</p></div><div class="term"><b>IQUA</b><p>Image Quality and Usability Assessment of the item image.</p></div><div class="term"><b>Duplicate detect</b><p>Automatic check of every payment against earlier ones (cheque number, MICR, amount).</p></div><div class="term"><b>Manual Association</b><p>Pairing a remittance-only transaction with its payment.</p></div><div class="term"><b>Remittance Correction</b><p>Correcting remittance lines until payment and remittance balance.</p></div><div class="term"><b>MICR</b><p>The encoded line on a cheque: routing, account and cheque number.</p></div><div class="term"><b>Touch-free</b><p>A transaction that went from capture to extract with no person involved.</p></div><div class="term"><b>Unapplied cash</b><p>Payment not yet applied to open invoices.</p></div><div class="term"><b>Post to ERP</b><p>Sending cash postings to the customer&#x27;s ERP through a connector.</p></div><div class="term"><b>Stager</b><p>A background IR service that processes batches at one step.</p></div><div class="term"><b>DSO / CEI</b><p>Days Sales Outstanding / Collection Effectiveness Index.</p></div></div><div class="foot">60 | The Receivables Workbook</div></section><section class="page light notes"><div class="kicker">WORKBOOK</div><h2>Notes</h2>
+  <div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="foot">61 | The Receivables Workbook</div></section><section class="page cover back">
+  <div class="bk"><div class="the">The</div><div class="mast sm">Receivables</div>
+  <h3>Thank you for working with IR Suite 5.0.</h3>
+  <p>Questions about a screen? Ask AI Assist (Ctrl + K on every IR screen) or contact your IR Suite product team.</p>
+  <img src="img/logo_white.png"></div></section></body></html>
